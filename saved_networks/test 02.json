@@ -1,0 +1,78 @@
+{
+    "nodes": [
+        {
+            "id": "A",
+            "x": 158.77081298828125,
+            "y": 120.66665649414062,
+            "name": "A"
+        },
+        {
+            "id": "B",
+            "x": 268.77081298828125,
+            "y": 99.66665649414062,
+            "name": "B"
+        },
+        {
+            "id": "C",
+            "x": 102.77081298828125,
+            "y": 254.66665649414062,
+            "name": "C"
+        },
+        {
+            "id": "D",
+            "x": 260.77081298828125,
+            "y": 239.66665649414062,
+            "name": "D"
+        },
+        {
+            "id": "E",
+            "x": 188.77081298828125,
+            "y": 336.6666564941406,
+            "name": "E"
+        }
+    ],
+    "edges": [
+        {
+            "from": "A",
+            "to": "D",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "C",
+            "to": "A",
+            "weight": 5,
+            "directed": false
+        },
+        {
+            "from": "C",
+            "to": "D",
+            "weight": 4,
+            "directed": false
+        },
+        {
+            "from": "B",
+            "to": "C",
+            "weight": 1,
+            "directed": false
+        },
+        {
+            "from": "B",
+            "to": "D",
+            "weight": 3,
+            "directed": false
+        },
+        {
+            "from": "C",
+            "to": "E",
+            "weight": 1,
+            "directed": false
+        },
+        {
+            "from": "D",
+            "to": "E",
+            "weight": 2,
+            "directed": false
+        }
+    ]
+}

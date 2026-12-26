@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Network Routing Simulator</title>
+    <link rel="stylesheet" href="static/css/styles.css" />
+</head>
+<body>
+    <!-- Navbar Section-->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="/" id="navbar__logo">Network Routing Simulator</a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="navbar__menu">
+                <li class="navbar__item">
+                    <span class="navbar__user">Welcome, {{ username }}!</span>
+                </li>
+                <li class="navbar__item">
+                    <a href="/" class="navbar__links">Home</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="/saved_graphs" class="navbar__links">Saved Graphs</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="/logout-user" class="navbar__links">Log Out</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <div class="flash-message">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="saved-graphs-container">
+        <div class="saved-graphs-header">
+            <h1>Your Saved Graphs</h1>
+            <p>Manage your saved network graphs</p>
+        </div>
+
+        <div class="files-list">
+            {% if files %}
+            {% for file in files %}
+            <div class="file-item" data-filename="{{ file.filename }}">
+                <div class="file-info">
+                    <div class="file-name">{{ file.filename }}</div>
+                    <div class="file-date">
+                        Saved: {{ file.time_uploaded.strftime('%B %d, %Y at %I:%M %p') if file.time_uploaded else 'Unknown' }}
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="btn btn-load" onclick="loadGraph('{{ file.filename }}')">Load</button>
+                    <button class="btn btn-delete" onclick="deleteGraph('{{ file.filename }}')">Delete</button>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="no-files">
+                <h2>No saved graphs yet</h2>
+                <p>Create and save a graph on the <a href="/">home page</a> to see it here.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <a href="/" class="back-link">← Back to Network Simulator</a>
+    </div>
+
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

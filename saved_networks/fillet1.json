@@ -1,0 +1,138 @@
+{
+    "nodes": [
+        {
+            "id": "A",
+            "x": 168.6875,
+            "y": 194.66665649414062,
+            "name": "A"
+        },
+        {
+            "id": "B",
+            "x": 329.6875,
+            "y": 197.66665649414062,
+            "name": "B"
+        },
+        {
+            "id": "C",
+            "x": 142.71875,
+            "y": 405.6666564941406,
+            "name": "C"
+        },
+        {
+            "id": "D",
+            "x": 106.71875,
+            "y": 181.66665649414062,
+            "name": "D"
+        },
+        {
+            "id": "E",
+            "x": 270.6875,
+            "y": 311.6666564941406,
+            "name": "E"
+        },
+        {
+            "id": "F",
+            "x": 400.6875,
+            "y": 363.6666564941406,
+            "name": "F"
+        },
+        {
+            "id": "G",
+            "x": 568.6875,
+            "y": 99.66665649414062,
+            "name": "G"
+        },
+        {
+            "id": "H",
+            "x": 612.6875,
+            "y": 249.66665649414062,
+            "name": "H"
+        },
+        {
+            "id": "I",
+            "x": 199.86456298828125,
+            "y": 39.666656494140625,
+            "name": "I"
+        }
+    ],
+    "edges": [
+        {
+            "from": "D",
+            "to": "A",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "E",
+            "to": "A",
+            "weight": 7,
+            "directed": false
+        },
+        {
+            "from": "E",
+            "to": "H",
+            "weight": 8,
+            "directed": false
+        },
+        {
+            "from": "I",
+            "to": "B",
+            "weight": 1,
+            "directed": false
+        },
+        {
+            "from": "I",
+            "to": "A",
+            "weight": 13,
+            "directed": false
+        },
+        {
+            "from": "C",
+            "to": "D",
+            "weight": 3,
+            "directed": false
+        },
+        {
+            "from": "F",
+            "to": "B",
+            "weight": 17,
+            "directed": false
+        },
+        {
+            "from": "G",
+            "to": "I",
+            "weight": 7,
+            "directed": false
+        },
+        {
+            "from": "C",
+            "to": "A",
+            "weight": 20,
+            "directed": false
+        },
+        {
+            "from": "B",
+            "to": "E",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "B",
+            "to": "A",
+            "weight": 2,
+            "directed": false
+        },
+        {
+            "from": "I",
+            "to": "E",
+            "weight": 11,
+            "directed": false
+        },
+        {
+            "from": "G",
+            "to": "H",
+            "weight": 25,
+            "directed": false
+        }
+    ]
+}

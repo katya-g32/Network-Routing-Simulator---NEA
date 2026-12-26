@@ -1,0 +1,119 @@
+{
+    "nodes": {
+        "A": {
+            "x": 112.11456298828125,
+            "y": 106.66665649414062,
+            "name": "A"
+        },
+        "B": {
+            "x": 239.11456298828125,
+            "y": 119.66665649414062,
+            "name": "B"
+        },
+        "C": {
+            "x": 122.11456298828125,
+            "y": 193.66665649414062,
+            "name": "C"
+        },
+        "D": {
+            "x": 232.11456298828125,
+            "y": 313.6666564941406,
+            "name": "D"
+        },
+        "E": {
+            "x": 51.11456298828125,
+            "y": 281.6666564941406,
+            "name": "E"
+        },
+        "F": {
+            "x": 330.11456298828125,
+            "y": 177.66665649414062,
+            "name": "F"
+        },
+        "G": {
+            "x": 302.11456298828125,
+            "y": 370.6666564941406,
+            "name": "G"
+        }
+    },
+    "edges": {
+        "C": {
+            "A": {
+                "weight": 10,
+                "directed": false
+            },
+            "B": {
+                "weight": 11,
+                "directed": false
+            },
+            "D": {
+                "weight": 8,
+                "directed": false
+            }
+        },
+        "A": {
+            "C": {
+                "weight": 10,
+                "directed": false
+            },
+            "F": {
+                "weight": 17,
+                "directed": false
+            },
+            "E": {
+                "weight": 12,
+                "directed": false
+            }
+        },
+        "B": {
+            "C": {
+                "weight": 11,
+                "directed": false
+            },
+            "F": {
+                "weight": 13,
+                "directed": false
+            },
+            "G": {
+                "weight": 9,
+                "directed": false
+            }
+        },
+        "F": {
+            "A": {
+                "weight": 17,
+                "directed": false
+            },
+            "B": {
+                "weight": 13,
+                "directed": false
+            },
+            "E": {
+                "weight": 12,
+                "directed": false
+            }
+        },
+        "E": {
+            "A": {
+                "weight": 12,
+                "directed": false
+            },
+            "F": {
+                "weight": 12,
+                "directed": false
+            }
+        },
+        "D": {
+            "C": {
+                "weight": 8,
+                "directed": false
+            }
+        },
+        "G": {
+            "B": {
+                "weight": 9,
+                "directed": false
+            }
+        }
+    }
+}

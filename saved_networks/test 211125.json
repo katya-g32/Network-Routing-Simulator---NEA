@@ -1,0 +1,396 @@
+{
+    "nodes": [
+        {
+            "id": "A",
+            "x": 184.66665649414062,
+            "y": 137,
+            "name": "A"
+        },
+        {
+            "id": "B",
+            "x": 515.6666564941406,
+            "y": 146,
+            "name": "B"
+        },
+        {
+            "id": "C",
+            "x": 222.66665649414062,
+            "y": 304,
+            "name": "C"
+        },
+        {
+            "id": "D",
+            "x": 480.6666564941406,
+            "y": 272,
+            "name": "D"
+        },
+        {
+            "id": "E",
+            "x": 711.6666564941406,
+            "y": 239,
+            "name": "E"
+        },
+        {
+            "id": "F",
+            "x": 623,
+            "y": 127,
+            "name": "F"
+        },
+        {
+            "id": "G",
+            "x": 369,
+            "y": 331,
+            "name": "G"
+        },
+        {
+            "id": "H",
+            "x": 583,
+            "y": 401,
+            "name": "H"
+        },
+        {
+            "id": "I",
+            "x": 115,
+            "y": 245,
+            "name": "I"
+        },
+        {
+            "id": "J",
+            "x": 599,
+            "y": 313,
+            "name": "J"
+        },
+        {
+            "id": "K",
+            "x": 297,
+            "y": 175,
+            "name": "K"
+        },
+        {
+            "id": "L",
+            "x": 331,
+            "y": 53,
+            "name": "L"
+        },
+        {
+            "id": "M",
+            "x": 455,
+            "y": 51,
+            "name": "M"
+        },
+        {
+            "id": "N",
+            "x": 745,
+            "y": 73,
+            "name": "N"
+        },
+        {
+            "id": "O",
+            "x": 168,
+            "y": 359,
+            "name": "O"
+        },
+        {
+            "id": "P",
+            "x": 329,
+            "y": 441,
+            "name": "P"
+        },
+        {
+            "id": "Q",
+            "x": 449,
+            "y": 418,
+            "name": "Q"
+        },
+        {
+            "id": "R",
+            "x": 233,
+            "y": 405,
+            "name": "R"
+        },
+        {
+            "id": "S",
+            "x": 760,
+            "y": 437,
+            "name": "S"
+        },
+        {
+            "id": "T",
+            "x": 103,
+            "y": 452,
+            "name": "T"
+        },
+        {
+            "id": "U",
+            "x": 120,
+            "y": 95,
+            "name": "U"
+        },
+        {
+            "id": "V",
+            "x": 234,
+            "y": 44,
+            "name": "V"
+        },
+        {
+            "id": "W",
+            "x": 754,
+            "y": 217,
+            "name": "W"
+        },
+        {
+            "id": "X",
+            "x": 599,
+            "y": 76,
+            "name": "X"
+        },
+        {
+            "id": "Y",
+            "x": 833,
+            "y": 108,
+            "name": "Y"
+        },
+        {
+            "id": "Z",
+            "x": 806,
+            "y": 341,
+            "name": "Z"
+        },
+        {
+            "id": "[",
+            "x": 657,
+            "y": 32,
+            "name": "["
+        },
+        {
+            "id": "\\",
+            "x": 72,
+            "y": 197,
+            "name": "\\"
+        },
+        {
+            "id": "]",
+            "x": 71,
+            "y": 355,
+            "name": "]"
+        },
+        {
+            "id": "^",
+            "x": 586,
+            "y": 227,
+            "name": "^"
+        },
+        {
+            "id": "_",
+            "x": 379,
+            "y": 251,
+            "name": "chicken"
+        }
+    ],
+    "edges": [
+        {
+            "from": "A",
+            "to": "B",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "B",
+            "to": "C",
+            "weight": 11,
+            "directed": true
+        },
+        {
+            "from": "D",
+            "to": "B",
+            "weight": 12,
+            "directed": false
+        },
+        {
+            "from": "A",
+            "to": "E",
+            "weight": 1,
+            "directed": false
+        },
+        {
+            "from": "A",
+            "to": "C",
+            "weight": 13,
+            "directed": false
+        },
+        {
+            "from": "V",
+            "to": "A",
+            "weight": 11,
+            "directed": false
+        },
+        {
+            "from": "X",
+            "to": "D",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "R",
+            "to": "_",
+            "weight": 13,
+            "directed": false
+        },
+        {
+            "from": "K",
+            "to": "C",
+            "weight": 3,
+            "directed": false
+        },
+        {
+            "from": "V",
+            "to": "_",
+            "weight": 8,
+            "directed": false
+        },
+        {
+            "from": "K",
+            "to": "N",
+            "weight": 9,
+            "directed": false
+        },
+        {
+            "from": "W",
+            "to": "D",
+            "weight": 2,
+            "directed": false
+        },
+        {
+            "from": "W",
+            "to": "H",
+            "weight": 6,
+            "directed": false
+        },
+        {
+            "from": "C",
+            "to": "H",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "Y",
+            "to": "X",
+            "weight": 20,
+            "directed": false
+        },
+        {
+            "from": "K",
+            "to": "P",
+            "weight": 11,
+            "directed": false
+        },
+        {
+            "from": "]",
+            "to": "Y",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "Q",
+            "to": "P",
+            "weight": 5,
+            "directed": false
+        },
+        {
+            "from": "\\",
+            "to": "A",
+            "weight": 19,
+            "directed": false
+        },
+        {
+            "from": "I",
+            "to": "K",
+            "weight": 10,
+            "directed": false
+        },
+        {
+            "from": "U",
+            "to": "L",
+            "weight": 12,
+            "directed": false
+        },
+        {
+            "from": "U",
+            "to": "I",
+            "weight": 13,
+            "directed": false
+        },
+        {
+            "from": "T",
+            "to": "I",
+            "weight": 14,
+            "directed": false
+        },
+        {
+            "from": "]",
+            "to": "R",
+            "weight": 15,
+            "directed": false
+        },
+        {
+            "from": "O",
+            "to": "G",
+            "weight": 16,
+            "directed": false
+        },
+        {
+            "from": "D",
+            "to": "Q",
+            "weight": 17,
+            "directed": false
+        },
+        {
+            "from": "J",
+            "to": "^",
+            "weight": 18,
+            "directed": false
+        },
+        {
+            "from": "_",
+            "to": "^",
+            "weight": 1,
+            "directed": false
+        },
+        {
+            "from": "E",
+            "to": "D",
+            "weight": 2,
+            "directed": false
+        },
+        {
+            "from": "\\",
+            "to": "K",
+            "weight": 3,
+            "directed": false
+        },
+        {
+            "from": "M",
+            "to": "B",
+            "weight": 5,
+            "directed": false
+        },
+        {
+            "from": "L",
+            "to": "G",
+            "weight": 19,
+            "directed": false
+        },
+        {
+            "from": "R",
+            "to": "G",
+            "weight": 1,
+            "directed": false
+        },
+        {
+            "from": "A",
+            "to": "I",
+            "weight": 8,
+            "directed": false
+        }
+    ]
+}

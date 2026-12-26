@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+          content="width=device-width, initial-scale=1.0">
+    <title>Network Routing Simulator</title>
+    <link rel="stylesheet" href="static/css/styles.css" />
+</head>
+<body>
+    <!-- Navbar Section-->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="/" id="navbar__logo">Network Routing Simulator</a>
+            <div class="navbar__toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="navbar__menu">
+                {% if logged_in %}
+                <li class="navbar__item">
+                    <span class="navbar__user">Welcome, {{ username }}!</span>
+                </li>
+                <li class="navbar__item">
+                    <a href="/saved_graphs" class="navbar__links">Saved Graphs</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="/logout-user" class="navbar__links">Log Out</a>
+                </li>
+                {% else %}
+                <li class="navbar__item">
+                    <a href="/signup" class="navbar__links">Sign Up</a>
+                </li>
+                <li class="navbar__item">
+                    <a href="/login" class="navbar__links">Log In</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for message in messages %}
+        <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div id="content">
+        <!-- container with tools and whiteboard interactive -->
+        <!--Hero Section-->
+        <div class="main">
+            {% if not logged_in %}
+            <div class="info-box">
+                <p>Please <a href="/login">log in</a> to save and load your networks.</p>
+            </div>
+            {% endif %}
+            <div class="main__container">
+                <!-- Tools -->
+                <!-- container with add node, add cable, clear all-->
+                <div class="tools__menu">
+
+                    <!-- Buttons// Controls -->
+                    <button id="addNodeBtn" class="network_button">
+                        Add Node
+                    </button>
+                    <button id="addCableBtn" class="network_button">
+                        Add Cable
+                    </button>
+                    <button id="clearCanvasBtn" class="network_button">
+                        Clear All
+                    </button>
+                    <!-- Algorithm Selection -->
+                    <div class="relative_group">
+                        <label for="algorithmSelect" class="algorithm">Algorithm:</label>
+                        <select id="algorithmSelect" class="algorithmOption">
+                            <option value="dijkstra">Dijkstra's Algorithm</option>
+                            <option value="bfs">Breadth First Search</option>
+                            <option value="astar">A* Search Algorith</option>
+
+                        </select>
+                        <div id="dijkstraTooltip" class="tooltip">
+                            dijkstra's def
+                        </div>
+                        <div id="bfsTooltip" class="tooltip">
+                            bfs def
+                        </div>
+                        <div id="astarTooltip" class="tooltip">
+                            astar def
+                        </div>
+                    </div>
+                    <!-- Save/Load Controls -->
+                    <div class="file_controls">
+                        <div class="filename_label">
+                            <label for="filenameInput" class="filename">Filename:</label>
+                            <input type="text" id="filenameInput" placeholder="enter the name of your file" class="filename">
+                        </div>
+                        <div class="save_load_controls">
+                            <button id="saveBtn" class="save_network">
+                                Save Network
+                            </button>
+                            <button id="loadBtn" class="load_network">
+                                Load Network
+                            </button>
+                            <label class="overwrite_container">
+                                <input type="checkbox" id="overwriteCheckbox" class="overwrite_toggle">
+                                <span class="label">Overwrite</span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- Route Control -->
+                    <nav class="routecontrol">
+                        <div class="routecontrol_container">
+
+                            <!-- Start/End Node Selection -->
+                            <div class="node_selection">
+                                <label for="startNodeSelect" class="start_node_label">Start Node:</label>
+                                <select id="startNodeSelect" class="start_node_select">
+                                </select>
+
+                                <label for="endNodeSelect" class="end_node_label">End Node:</label>
+                                <select id="endNodeSelect" class="end_node_select">
+                                </select>
+                            </div>
+
+                            <!-- Solve Button -->
+                            <div class="routecontrol_button">
+                                <button id="routecontrol_solveBtn">
+                                    Find Optimal Route
+                                </button>
+                            </div>
+
+                        </div>
+                    </nav>
+                    <!-- Node Name Input Modal -->
+                    <div id="nodeNameModal" class="node_name_modal">
+                        <h3 class="modal_text">Node Properties</h3>
+                        <div class="input_container">
+                            <label for="nodeNameInput" class="modal_label">Node Name:</label>
+                            <input type="text" id="nodeNameInput" class="modal_input" placeholder="e.g., A, Server1">
+                        </div>
+                        <div class="modalButtons">
+                            <button id="saveNodeNameBtn" class="saveBtn">
+                                Save Name
+                            </button>
+                            <button id="cancelNodeNameBtn" class="cancelBtn">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Whiteboard Interactive -->
+                <div class="interactive_window">
+                    <div class="interactive_window_header"></div>
+                    <div id="messageBox" class="move_message"></div>
+                    <div class="whiteboard">
+                        <canvas id="networkCanvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Modals for input -->
+        <!-- Cable Input Modal -->
+        <div id="cableInputModal" class="modal">
+            <div class="cable_in_modal">
+                <h3 class="modal_text">Cable Properties</h3>
+                <div class="input_container">
+                    <label for="cableWeight" class="modal_label">Weight (Length):</label>
+                    <input type="number" id="cableWeight" class="modal_input" value="1">
+                </div>
+                <div class="input_container">
+                    <label class="modal_label">Direction:</label>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="isDirected">
+                        <label for="isDirected">Directed (one-way)</label>
+                    </div>
+                </div>
+                <div class="modal_buttons">
+                    <button id="saveCableBtn" class="saveBtn">
+                        Save Cable
+                    </button>
+                    <button id="cancelCableBtn" class="cancelBtn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+       
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
